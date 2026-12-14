@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hammercraft:item/dawn_herons_leggings"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CDC",
+    "C C"
+  ],
+  "key": {
+    "C": {
+      "item": "hammercraft:ceramite"
+    },
+    "D": {
+      "item": "minecraft:lime_dye"
+    }
+  },
+  "result": {
+    "item": "hammercraft:moss_serpents_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " FC",
+    " CF",
+    "I  "
+  ],
+  "key": {
+    "C": {
+      "item": "hammercraft:ceramite"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "hammercraft:chainsword",
+    "count": 1
+  }
+}

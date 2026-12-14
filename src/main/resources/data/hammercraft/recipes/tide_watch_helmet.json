@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CDC"
+  ],
+  "key": {
+    "C": {
+      "item": "hammercraft:ceramite"
+    },
+    "D": {
+      "item": "minecraft:cyan_dye"
+    }
+  },
+  "result": {
+    "item": "hammercraft:tide_watch_helmet",
+    "count": 1
+  }
+}

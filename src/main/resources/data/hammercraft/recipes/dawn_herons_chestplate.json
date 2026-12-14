@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CDC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "hammercraft:ceramite"
+    },
+    "D": {
+      "item": "minecraft:pink_dye"
+    }
+  },
+  "result": {
+    "item": "hammercraft:dawn_herons_chestplate",
+    "count": 1
+  }
+}

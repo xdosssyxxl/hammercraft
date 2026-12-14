@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CDC",
+    "DSD",
+    "CDC"
+  ],
+  "key": {
+    "C": {
+      "item": "hammercraft:ceramite"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "hammercraft:gene_seed_2"
+    }
+  },
+  "result": {
+    "item": "hammercraft:gene_seed_3",
+    "count": 1
+  }
+}

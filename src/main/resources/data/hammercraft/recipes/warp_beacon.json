@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CDC",
+    "CWC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "hammercraft:ceramite"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "W": {
+      "item": "hammercraft:warp_cell"
+    }
+  },
+  "result": {
+    "item": "hammercraft:warp_beacon",
+    "count": 1
+  }
+}

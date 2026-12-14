@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GBG",
+    "BSB",
+    "GBG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "S": {
+      "item": "hammercraft:gene_seed_1"
+    }
+  },
+  "result": {
+    "item": "hammercraft:gene_seed_2",
+    "count": 1
+  }
+}
