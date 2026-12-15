@@ -41,5 +41,11 @@
   "item.hammercraft.gene_seed_2": "Геносемя: костный имплант",
   "item.hammercraft.gene_seed_3": "Геносемя: подкожный панцирь",
   "item.hammercraft.primarch_sample": "Образец Прародителя",
-  "item.hammercraft.ork_spawn_egg": "Яйцо призыва зеленокожего"
+  "item.hammercraft.ork_spawn_egg": "Яйцо призыва зеленокожего",
+  "screen.hammercraft.warp": "Варп-прыжок: система «Предел»",
+  "planet.hammercraft.terra": "Родной мир",
+  "planet.hammercraft.kharr": "Кхарр — пустоши зеленокожих",
+  "planet.hammercraft.helda": "Хельда — ледяные шпили",
+  "planet.hammercraft.tarr": "Тарр — ржавые каньоны",
+  "planet.hammercraft.silvana": "Сильвана — древние леса"
 }
