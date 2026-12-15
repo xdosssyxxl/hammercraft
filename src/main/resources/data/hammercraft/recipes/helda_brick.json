@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "hammercraft:helda_rock"
+    }
+  },
+  "result": {
+    "item": "hammercraft:helda_brick",
+    "count": 4
+  }
+}

@@ -7,10 +7,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -33,6 +35,10 @@ public class Outposts extends SavedData {
         return tag;
     }
 
+    private static Block block(String id) {
+        return ForgeRegistries.BLOCKS.getValue(new ResourceLocation(Hammercraft.ID, id));
+    }
+
     public static void tryBuild(ServerLevel level, Planet planet, BlockPos landing, ServerPlayer player) {
         if (planet.mob() == null) return;
         Outposts data = level.getDataStorage().computeIfAbsent(Outposts::load, Outposts::new, "hammercraft_outposts");
@@ -45,6 +51,8 @@ public class Outposts extends SavedData {
             for (int dz = -5; dz <= 5; dz += 5) level.getChunk((cx + dx) >> 4, (cz + dz) >> 4);
         int y = Math.max(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cx, cz), level.getSeaLevel() + 1);
 
+        var brick = block(planet.id + "_brick");
+        var rock = block(planet.id + "_rock");
         for (int dx = -5; dx <= 5; dx++) {
             for (int dz = -5; dz <= 5; dz++) {
                 boolean wall = Math.abs(dx) == 5 || Math.abs(dz) == 5;
@@ -53,9 +61,9 @@ public class Outposts extends SavedData {
                 for (int dy = -4; dy <= 6; dy++) {
                     BlockPos p = new BlockPos(cx + dx, y + dy, cz + dz);
                     var block = Blocks.AIR;
-                    if (dy < 0) block = Blocks.COBBLED_DEEPSLATE;
-                    else if (corner && dy <= 3) block = Blocks.DEEPSLATE_BRICKS;
-                    else if (wall && !gate && dy <= 1) block = Blocks.DEEPSLATE_BRICKS;
+                    if (dy < 0) block = rock;
+                    else if (corner && dy <= 3) block = brick;
+                    else if (wall && !gate && dy <= 1) block = brick;
                     level.setBlock(p, block.defaultBlockState(), 2);
                 }
                 if (corner) level.setBlock(new BlockPos(cx + dx, y + 4, cz + dz), Blocks.LANTERN.defaultBlockState(), 2);

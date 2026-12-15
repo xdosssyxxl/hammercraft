@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "hammercraft:silvana_cap",
+    "hammercraft:kharr_ground",
+    "hammercraft:kharr_soil",
+    "hammercraft:helda_ground",
+    "hammercraft:helda_soil",
+    "hammercraft:tarr_ground",
+    "hammercraft:tarr_soil",
+    "hammercraft:silvana_ground",
+    "hammercraft:silvana_soil"
+  ]
+}

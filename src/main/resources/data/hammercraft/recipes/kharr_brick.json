@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "hammercraft:kharr_rock"
+    }
+  },
+  "result": {
+    "item": "hammercraft:kharr_brick",
+    "count": 4
+  }
+}

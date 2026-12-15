@@ -37,7 +37,43 @@ public class ModContent {
         return ENTITIES.register(id, () -> EntityType.Builder.of(OrkEntity::new, MobCategory.MONSTER).sized(0.7F, 2.0F).build(id));
     }
 
+    private static final String[][] PLANET_BLOCKS = {
+            {"kharr_spike", "0", "1.5"},
+            {"helda_crystal", "10", "1.5"},
+            {"tarr_wreck", "0", "3.0"},
+            {"silvana_trunk", "0", "1.5"},
+            {"silvana_cap", "6", "0.5"},
+            {"kharr_ground", "0", "0.6"},
+            {"kharr_soil", "0", "0.5"},
+            {"kharr_rock", "0", "1.5"},
+            {"kharr_brick", "0", "1.5"},
+            {"scrap_ore", "4", "3.0"},
+            {"helda_ground", "0", "0.6"},
+            {"helda_soil", "0", "0.5"},
+            {"helda_rock", "0", "1.5"},
+            {"helda_brick", "0", "1.5"},
+            {"cryo_ore", "4", "3.0"},
+            {"tarr_ground", "0", "0.6"},
+            {"tarr_soil", "0", "0.5"},
+            {"tarr_rock", "0", "1.5"},
+            {"tarr_brick", "0", "1.5"},
+            {"mechanism_ore", "4", "3.0"},
+            {"silvana_ground", "0", "0.6"},
+            {"silvana_soil", "0", "0.5"},
+            {"silvana_rock", "0", "1.5"},
+            {"silvana_brick", "0", "1.5"},
+            {"amber_ore", "4", "3.0"}
+    };
+
     static {
+        for (String[] def : PLANET_BLOCKS) {
+            int light = Integer.parseInt(def[1]);
+            float hardness = Float.parseFloat(def[2]);
+            Block base = def[0].endsWith("_ground") || def[0].endsWith("_soil") || def[0].endsWith("_cap") ? Blocks.DIRT : Blocks.STONE;
+            RegistryObject<Block> block = BLOCKS.register(def[0], () -> new Block(BlockBehaviour.Properties.copy(base)
+                    .strength(hardness, 6.0F).lightLevel(s -> light)));
+            ITEMS.register(def[0], () -> new BlockItem(block.get(), new Item.Properties()));
+        }
         ITEMS.register("warp_beacon", () -> new BlockItem(WARP_BEACON.get(), new Item.Properties()));
         for (Legion legion : Legion.values()) {
             for (ArmorItem.Type type : ArmorItem.Type.values()) {

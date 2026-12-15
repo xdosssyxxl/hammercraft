@@ -2,10 +2,10 @@
   "type": "hammercraft:kharr",
   "generator": {
     "type": "minecraft:noise",
-    "settings": "minecraft:overworld",
+    "settings": "hammercraft:helda",
     "biome_source": {
       "type": "minecraft:fixed",
-      "biome": "minecraft:ice_spikes"
+      "biome": "hammercraft:helda"
     }
   }
 }

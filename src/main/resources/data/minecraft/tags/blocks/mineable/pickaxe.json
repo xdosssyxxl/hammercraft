@@ -1,6 +1,22 @@
 {
   "replace": false,
   "values": [
-    "hammercraft:warp_beacon"
+    "hammercraft:warp_beacon",
+    "hammercraft:kharr_spike",
+    "hammercraft:helda_crystal",
+    "hammercraft:tarr_wreck",
+    "hammercraft:silvana_trunk",
+    "hammercraft:kharr_rock",
+    "hammercraft:kharr_brick",
+    "hammercraft:scrap_ore",
+    "hammercraft:helda_rock",
+    "hammercraft:helda_brick",
+    "hammercraft:cryo_ore",
+    "hammercraft:tarr_rock",
+    "hammercraft:tarr_brick",
+    "hammercraft:mechanism_ore",
+    "hammercraft:silvana_rock",
+    "hammercraft:silvana_brick",
+    "hammercraft:amber_ore"
   ]
 }
