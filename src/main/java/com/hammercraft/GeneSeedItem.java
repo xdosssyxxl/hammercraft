@@ -38,7 +38,7 @@ public class GeneSeedItem extends Item {
             player.displayClientMessage(Component.translatable("msg.hammercraft.success", stage + 1), false);
         } else {
             boolean flaw = player.getRandom().nextInt(4) == 0 && flaws < 3;
-            Mutation.set(player, Math.max(0, stage - 1), flaw ? flaws + 1 : flaws);
+            Mutation.set(player, stage, flaw ? flaws + 1 : flaws);
             player.addEffect(new MobEffectInstance(MobEffects.WITHER, 160, 1));
             player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 2400));
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 400));

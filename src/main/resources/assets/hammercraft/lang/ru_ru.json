@@ -6,7 +6,7 @@
   "msg.hammercraft.warp_storm": "Варп-шторм!",
   "msg.hammercraft.wrong_stage": "Ваша стадия %s, а этот образец требует стадию %s",
   "msg.hammercraft.success": "Мутация прижилась. Стадия %s из 4",
-  "msg.hammercraft.fail": "Отторжение! Вы теряете стадию",
+  "msg.hammercraft.fail": "Отторжение! Образец потерян, стадия сохранена",
   "msg.hammercraft.flaw": "Отторжение! Получен постоянный изъян: -2 сердца",
   "item.hammercraft.amber_guard_helmet": "Шлем Янтарной Стражи",
   "item.hammercraft.amber_guard_chestplate": "Нагрудник Янтарной Стражи",

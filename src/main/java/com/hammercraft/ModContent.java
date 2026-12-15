@@ -43,10 +43,10 @@ public class ModContent {
     public static final RegistryObject<Item> BOLTER = ITEMS.register("bolter", () -> new BolterItem(new Item.Properties().durability(600)));
     public static final RegistryObject<Item> CHAINSWORD = ITEMS.register("chainsword",
             () -> new SwordItem(Tiers.DIAMOND, 4, -2.2F, new Item.Properties()));
-    public static final RegistryObject<Item> GENE_SEED_1 = gene("gene_seed_1", 0, 80);
-    public static final RegistryObject<Item> GENE_SEED_2 = gene("gene_seed_2", 1, 70);
-    public static final RegistryObject<Item> GENE_SEED_3 = gene("gene_seed_3", 2, 60);
-    public static final RegistryObject<Item> PRIMARCH_SAMPLE = gene("primarch_sample", 3, 30);
+    public static final RegistryObject<Item> GENE_SEED_1 = gene("gene_seed_1", 0, 95);
+    public static final RegistryObject<Item> GENE_SEED_2 = gene("gene_seed_2", 1, 90);
+    public static final RegistryObject<Item> GENE_SEED_3 = gene("gene_seed_3", 2, 85);
+    public static final RegistryObject<Item> PRIMARCH_SAMPLE = gene("primarch_sample", 3, 60);
 
     private static RegistryObject<Item> gene(String id, int from, int chance) {
         return ITEMS.register(id, () -> new GeneSeedItem(from, chance, new Item.Properties().stacksTo(1)));
