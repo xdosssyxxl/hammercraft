@@ -78,7 +78,9 @@ public class ModContent {
         for (Legion legion : Legion.values()) {
             for (ArmorItem.Type type : ArmorItem.Type.values()) {
                 ITEMS.register(legion.id + "_" + type.getName(),
-                        () -> new ArmorItem(legion, type, new Item.Properties()));
+                        () -> legion == Legion.AMBER_GUARD && (type == ArmorItem.Type.HELMET || type == ArmorItem.Type.CHESTPLATE)
+                                ? new PauldronArmorItem(legion, type, new Item.Properties())
+                                : new ArmorItem(legion, type, new Item.Properties()));
             }
         }
         ITEMS.register("frost_walker_spawn_egg", () -> new ForgeSpawnEggItem(FROST_WALKER, 0xAFD7EB, 0x3C5A82, new Item.Properties()));
