@@ -2,7 +2,10 @@ package com.hammercraft;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
@@ -26,6 +29,14 @@ public class ModContent {
     public static final RegistryObject<EntityType<OrkEntity>> ORK = ENTITIES.register("ork",
             () -> EntityType.Builder.of(OrkEntity::new, MobCategory.MONSTER).sized(0.7F, 2.0F).build("ork"));
 
+    public static final RegistryObject<EntityType<OrkEntity>> FROST_WALKER = mob("frost_walker");
+    public static final RegistryObject<EntityType<OrkEntity>> RUST_AUTOMATON = mob("rust_automaton");
+    public static final RegistryObject<EntityType<OrkEntity>> SPORE_HUNTER = mob("spore_hunter");
+
+    private static RegistryObject<EntityType<OrkEntity>> mob(String id) {
+        return ENTITIES.register(id, () -> EntityType.Builder.of(OrkEntity::new, MobCategory.MONSTER).sized(0.7F, 2.0F).build(id));
+    }
+
     static {
         ITEMS.register("warp_beacon", () -> new BlockItem(WARP_BEACON.get(), new Item.Properties()));
         for (Legion legion : Legion.values()) {
@@ -34,9 +45,20 @@ public class ModContent {
                         () -> new ArmorItem(legion, type, new Item.Properties()));
             }
         }
+        ITEMS.register("frost_walker_spawn_egg", () -> new ForgeSpawnEggItem(FROST_WALKER, 0xAFD7EB, 0x3C5A82, new Item.Properties()));
+        ITEMS.register("rust_automaton_spawn_egg", () -> new ForgeSpawnEggItem(RUST_AUTOMATON, 0x965A32, 0x504B46, new Item.Properties()));
+        ITEMS.register("spore_hunter_spawn_egg", () -> new ForgeSpawnEggItem(SPORE_HUNTER, 0x6E4682, 0x28502D, new Item.Properties()));
         ITEMS.register("ork_spawn_egg", () -> new ForgeSpawnEggItem(ORK, 0x4C8C2B, 0x3A2A1A, new Item.Properties()));
     }
 
+    public static final RegistryObject<Item> SCRAP = ITEMS.register("scrap", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CRYO_CRYSTAL = ITEMS.register("cryo_crystal", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> OLD_MECHANISM = ITEMS.register("old_mechanism", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SPORE_AMBER = ITEMS.register("spore_amber", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> STIM = ITEMS.register("stim", () -> new Item(new Item.Properties().stacksTo(16)
+            .food(new FoodProperties.Builder().alwaysEat()
+                    .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 1), 1.0F)
+                    .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600), 1.0F).build())));
     public static final RegistryObject<Item> CERAMITE = ITEMS.register("ceramite", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> WARP_CELL = ITEMS.register("warp_cell", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> BOLT = ITEMS.register("bolt", () -> new Item(new Item.Properties()));

@@ -47,5 +47,17 @@
   "planet.hammercraft.kharr": "Кхарр — пустоши зеленокожих",
   "planet.hammercraft.helda": "Хельда — ледяные шпили",
   "planet.hammercraft.tarr": "Тарр — ржавые каньоны",
-  "planet.hammercraft.silvana": "Сильвана — древние леса"
+  "planet.hammercraft.silvana": "Сильвана — древние леса",
+  "msg.hammercraft.outpost": "Замечен аванпост: X %s, Y %s, Z %s",
+  "item.hammercraft.scrap": "Трофейный лом",
+  "item.hammercraft.cryo_crystal": "Криокристалл",
+  "item.hammercraft.old_mechanism": "Древний механизм",
+  "item.hammercraft.spore_amber": "Споровый янтарь",
+  "item.hammercraft.stim": "Боевой стимулятор",
+  "entity.hammercraft.frost_walker": "Инеевый бродяга",
+  "item.hammercraft.frost_walker_spawn_egg": "Яйцо призыва: инеевый бродяга",
+  "entity.hammercraft.rust_automaton": "Ржавый автоматон",
+  "item.hammercraft.rust_automaton_spawn_egg": "Яйцо призыва: ржавый автоматон",
+  "entity.hammercraft.spore_hunter": "Споровый охотник",
+  "item.hammercraft.spore_hunter_spawn_egg": "Яйцо призыва: споровый охотник"
 }

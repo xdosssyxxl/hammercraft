@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A",
+    "S",
+    "B"
+  ],
+  "key": {
+    "A": {
+      "item": "hammercraft:spore_amber"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "item": "hammercraft:stim",
+    "count": 2
+  }
+}

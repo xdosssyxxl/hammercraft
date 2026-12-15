@@ -68,6 +68,7 @@ public class WarpBeaconBlock extends Block {
         if (!sp.getAbilities().instabuild) stack.shrink(1);
         sp.teleportTo(dest, x + 1.5, y + 1, z + 0.5, sp.getYRot(), sp.getXRot());
         dest.playSound(null, sp.blockPosition(), SoundEvents.PORTAL_TRAVEL, SoundSource.PLAYERS, 0.5F, 0.7F);
+        Outposts.tryBuild(dest, planet, back, sp);
         // варп опасен
         if (sp.getRandom().nextInt(100) < 20) {
             sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 300));

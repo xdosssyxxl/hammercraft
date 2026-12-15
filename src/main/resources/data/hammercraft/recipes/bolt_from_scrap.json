@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "G"
+  ],
+  "key": {
+    "S": {
+      "item": "hammercraft:scrap"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "result": {
+    "item": "hammercraft:bolt",
+    "count": 8
+  }
+}

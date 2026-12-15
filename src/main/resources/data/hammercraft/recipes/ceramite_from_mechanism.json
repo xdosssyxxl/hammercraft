@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ICI",
+    "CMC",
+    "ICI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:clay_ball"
+    },
+    "M": {
+      "item": "hammercraft:old_mechanism"
+    }
+  },
+  "result": {
+    "item": "hammercraft:ceramite",
+    "count": 8
+  }
+}

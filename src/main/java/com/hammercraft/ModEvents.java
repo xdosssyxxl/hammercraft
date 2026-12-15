@@ -13,6 +13,9 @@ public class ModEvents {
     @SubscribeEvent
     public static void attributes(EntityAttributeCreationEvent e) {
         e.put(ModContent.ORK.get(), OrkEntity.attributes().build());
+        e.put(ModContent.FROST_WALKER.get(), OrkEntity.attributes(26, 4, 0.24, 2).build());
+        e.put(ModContent.RUST_AUTOMATON.get(), OrkEntity.attributes(40, 6, 0.2, 12).build());
+        e.put(ModContent.SPORE_HUNTER.get(), OrkEntity.attributes(20, 4, 0.32, 0).build());
     }
 
     @SubscribeEvent

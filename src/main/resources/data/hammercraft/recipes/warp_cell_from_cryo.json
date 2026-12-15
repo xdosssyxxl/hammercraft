@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "RCR",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "hammercraft:cryo_crystal"
+    }
+  },
+  "result": {
+    "item": "hammercraft:warp_cell",
+    "count": 3
+  }
+}
