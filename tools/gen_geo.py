@@ -246,7 +246,7 @@ def spore():
 # ---------- weapons ----------
 def chainsword():
     GD, DK, ST, LT, RD = (214, 172, 62), (46, 44, 48), (176, 180, 186), (60, 44, 34), (255, 60, 40)
-    bones = {'weapon': {'pivot': (0, 8, 0), 'rot': (0, 0, -45)}, 'blade': {'pivot': (0, 8, 0), 'parent': 'weapon'}, 'chain': {'pivot': (0, 15, 0), 'parent': 'weapon'}}
+    bones = {'weapon': {'pivot': (0, 8, 0), 'rot': (0, 0, 45)}, 'blade': {'pivot': (0, 8, 0), 'parent': 'weapon'}, 'chain': {'pivot': (0, 15, 0), 'parent': 'weapon'}}
     cubes = [
         C('blade', 'pommel', (-1.5, -5, -1.5), (3, 1.5, 3), 'metal', GD, (150, 110, 40), raw=True),
         C('blade', 'grip', (-1, -3.5, -1.25), (2, 6, 2.5), 'cloth', LT, (30, 22, 18), raw=True),
@@ -259,13 +259,13 @@ def chainsword():
     anims = {"format_version": "1.8.0", "animations": {
         "idle": {"loop": True, "animation_length": .3, "bones": {"chain": {"position": {"0.0": [0, 0, 0], "0.15": [0, .6, 0], "0.3": [0, 0, 0]}},
                                                                 "blade": {"rotation": {"0.0": [0, 0, 0], "0.075": [.8, 0, .4], "0.225": [-.8, 0, -.4], "0.3": [0, 0, 0]}}}},
-        "slash": {"loop": "play_once", "animation_length": .4, "bones": {"weapon": {"rotation": {"0.0": [0, 0, 0], "0.12": [0, 0, 35], "0.3": [0, 0, -25], "0.4": [0, 0, 0]}},
+        "slash": {"loop": "play_once", "animation_length": .4, "bones": {"weapon": {"rotation": {"0.0": [0, 0, 0], "0.12": [0, 0, -35], "0.3": [0, 0, 25], "0.4": [0, 0, 0]}},
                                                                          "chain": {"position": {"0.0": [0, 0, 0], "0.1": [0, 1.2, 0], "0.2": [0, 0, 0], "0.3": [0, 1.2, 0], "0.4": [0, 0, 0]}}}}}}
     return bones, cubes, anims
 
 def bolter():
     DK, ST, GD, LT, RD, GL = (58, 60, 66), (140, 144, 150), (214, 172, 62), (60, 44, 34), (255, 60, 40), (255, 150, 60)
-    bones = {'weapon': {'pivot': (0, 8, 0), 'rot': (0, 0, 45)}, 'gun': {'pivot': (0, 8, 0), 'parent': 'weapon'}, 'flash': {'pivot': (18, 8, 0), 'parent': 'gun'}}
+    bones = {'weapon': {'pivot': (0, 8, 0), 'rot': (0, 0, -45)}, 'gun': {'pivot': (0, 8, 0), 'parent': 'weapon'}, 'flash': {'pivot': (18, 8, 0), 'parent': 'gun'}}
     cubes = [
         C('gun', 'stock', (-11, 6, -1.5), (5, 4.5, 3), 'cloth', LT, (30, 22, 18), raw=True),
         C('gun', 'receiver', (-6, 6, -1.75), (10, 4.5, 3.5), 'metal', DK, (90, 40, 30), raw=True, decals=[('front', stripes((214, 172, 62), 4.5)), ('left', core(RD, 7, 1.7, .75, .75))]),
@@ -282,7 +282,7 @@ def bolter():
         "idle": {"loop": True, "animation_length": 2.0, "bones": {"flash": {"scale": {"0.0": [0, 0, 0]}}, "gun": {"position": {"0.0": [0, 0, 0], "1.0": [0, .15, 0], "2.0": [0, 0, 0]}}}},
         "shoot": {"loop": "play_once", "animation_length": .35, "bones": {
             "flash": {"scale": {"0.0": [1.4, 1.4, 1.4], "0.06": [.6, .6, .6], "0.1": [0, 0, 0]}},
-            "gun": {"position": {"0.0": [0, 0, 0], "0.04": [-2.2, 0, 0], "0.35": [0, 0, 0]}, "rotation": {"0.0": [0, 0, 0], "0.04": [0, 0, 7], "0.35": [0, 0, 0]}}}}}}
+            "gun": {"position": {"0.0": [0, 0, 0], "0.04": [-2.2, 0, 0], "0.35": [0, 0, 0]}, "rotation": {"0.0": [0, 0, 0], "0.04": [0, 0, -7], "0.35": [0, 0, 0]}}}}}}
     return bones, cubes, anims
 
 if __name__ == '__main__':
