@@ -84,5 +84,8 @@
   "block.hammercraft.silvana_soil": "Чёрный перегной",
   "block.hammercraft.silvana_rock": "Замшелый камень",
   "block.hammercraft.silvana_brick": "Лесная кладка",
-  "block.hammercraft.amber_ore": "Янтарная жила"
+  "block.hammercraft.amber_ore": "Янтарная жила",
+  "msg.hammercraft.base_signal": "Варп-сканер засёк вражеский аванпост: примерно X %s, Z %s",
+  "msg.hammercraft.base_near": "Вы приближаетесь к вражескому аванпосту. Берегитесь вождя!",
+  "name.hammercraft.chief": "Вождь аванпоста"
 }

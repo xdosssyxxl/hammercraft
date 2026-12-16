@@ -2,7 +2,7 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "rolls": 1,
+      "rolls": 2,
       "entries": [
         {
           "type": "minecraft:item",
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "rolls": 5,
+      "rolls": 8,
       "entries": [
         {
           "type": "minecraft:item",
