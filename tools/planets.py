@@ -59,3 +59,8 @@ def block_rows(p):
     cn = p['canopy']
     rows.append((cn[0], cn[1], 'cap', cn[2], cn[3], 8 if p['id'] == 'vorun' else 0, .5, None, 'soft'))
     return rows
+
+# порог эрозии для гор и порог влажности для лесов: у каждой планеты своя пропорция ландшафта
+CLIMATE = {'kharr': (-0.30, 0.20), 'helda': (-0.20, 0.10), 'tarr': (-0.10, 0.50), 'silvana': (-0.35, -0.40),
+           'vorun': (-0.15, 0.40), 'ossa': (-0.45, 0.60), 'nerea': (-0.30, 0.00)}
+for _p in PLANETS: _p['mtn'], _p['forest'] = CLIMATE[_p['id']]

@@ -149,9 +149,9 @@ def build_planet(p):
     biomes.append({"biome": f"hammercraft:{pid}_shore", "parameters": P([-1, 1], [-0.19, -0.11], [-1, 1], [-1, 1])})
     biomes.append({"biome": f"hammercraft:{pid}_river", "parameters": P([-1, 1], inland, [-1, 1], [-0.05, 0.05])})
     for w in both:
-        biomes.append({"biome": f"hammercraft:{pid}_mountains", "parameters": P([-1, 1], inland, [-1, -0.3], w)})
-        biomes.append({"biome": f"hammercraft:{pid}_forest", "parameters": P([0, 1], inland, [-0.3, 1], w)})
-        biomes.append({"biome": f"hammercraft:{pid}_plains", "parameters": P([-1, 0], inland, [-0.3, 1], w)})
+        biomes.append({"biome": f"hammercraft:{pid}_mountains", "parameters": P([-1, 1], inland, [-1, p["mtn"]], w)})
+        biomes.append({"biome": f"hammercraft:{pid}_forest", "parameters": P([p["forest"], 1], inland, [p["mtn"], 1], w)})
+        biomes.append({"biome": f"hammercraft:{pid}_plains", "parameters": P([-1, p["forest"]], inland, [p["mtn"], 1], w)})
     put(D+f'dimension/{pid}.json', {"type": "hammercraft:kharr", "generator": {"type": "minecraft:noise", "settings": f"hammercraft:{pid}",
         "biome_source": {"type": "minecraft:multi_noise", "biomes": biomes}}})
     # поверхность
