@@ -1,13 +1,13 @@
 package com.hammercraft;
 
-import net.minecraft.client.renderer.entity.ZombieRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import software.bernie.geckolib.model.DefaultedEntityGeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @Mod.EventBusSubscriber(modid = Hammercraft.ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientEvents {
@@ -20,9 +20,7 @@ public class ClientEvents {
     }
 
     private static void mob(EntityRenderersEvent.RegisterRenderers e, EntityType<OrkEntity> type, String name) {
-        ResourceLocation texture = new ResourceLocation(Hammercraft.ID, "textures/entity/" + name + ".png");
-        e.registerEntityRenderer(type, ctx -> new ZombieRenderer(ctx) {
-            @Override public ResourceLocation getTextureLocation(Zombie z) { return texture; }
-        });
+        e.registerEntityRenderer(type, ctx -> new GeoEntityRenderer<OrkEntity>(ctx,
+                new DefaultedEntityGeoModel<OrkEntity>(new ResourceLocation(Hammercraft.ID, name), true)));
     }
 }

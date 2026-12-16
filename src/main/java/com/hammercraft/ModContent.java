@@ -78,7 +78,7 @@ public class ModContent {
         for (Legion legion : Legion.values()) {
             for (ArmorItem.Type type : ArmorItem.Type.values()) {
                 ITEMS.register(legion.id + "_" + type.getName(),
-                        () -> legion == Legion.AMBER_GUARD && (type == ArmorItem.Type.HELMET || type == ArmorItem.Type.CHESTPLATE)
+                        () -> (type == ArmorItem.Type.HELMET || type == ArmorItem.Type.CHESTPLATE)
                                 ? new PauldronArmorItem(legion, type, new Item.Properties())
                                 : new ArmorItem(legion, type, new Item.Properties()));
             }
@@ -102,7 +102,7 @@ public class ModContent {
     public static final RegistryObject<Item> BOLT = ITEMS.register("bolt", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> BOLTER = ITEMS.register("bolter", () -> new BolterItem(new Item.Properties().durability(600)));
     public static final RegistryObject<Item> CHAINSWORD = ITEMS.register("chainsword",
-            () -> new SwordItem(Tiers.DIAMOND, 4, -2.2F, new Item.Properties()));
+            () -> new ChainswordItem(Tiers.DIAMOND, 4, -2.2F, new Item.Properties()));
     public static final RegistryObject<Item> GENE_SEED_1 = gene("gene_seed_1", 0, 95);
     public static final RegistryObject<Item> GENE_SEED_2 = gene("gene_seed_2", 1, 90);
     public static final RegistryObject<Item> GENE_SEED_3 = gene("gene_seed_3", 2, 85);

@@ -16,6 +16,7 @@ jobs:
           unzip -q mdk.zip -d mdk
           rm -rf mdk/src
           cp -r src mdk/src
+          python3 ci/patch_gradle.py mdk/build.gradle
           cd mdk
           sed -i -e 's/^mod_id=.*/mod_id=hammercraft/' -e 's/^mod_name=.*/mod_name=Hammercraft 40000/' \
                  -e 's/^mod_group_id=.*/mod_group_id=com.hammercraft/' -e 's/^mod_version=.*/mod_version=0.1.0/' gradle.properties
