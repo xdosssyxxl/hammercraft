@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " R ",
+  "RER",
+  " R "
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "E": {
+   "item": "hammercraft:ember_core"
+  }
+ },
+ "result": {
+  "item": "hammercraft:warp_cell",
+  "count": 4
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.8,
+ "downfall": 0.0,
+ "effects": {
+  "sky_color": 6957604,
+  "fog_color": 9058856,
+  "water_color": 4864570,
+  "water_fog_color": 4864570
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "hammercraft:ember_ore"
+  ],
+  [],
+  [],
+  [],
+  []
+ ]
+}

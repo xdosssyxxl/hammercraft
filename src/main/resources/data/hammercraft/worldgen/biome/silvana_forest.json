@@ -1,0 +1,32 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.8,
+ "downfall": 0.0,
+ "effects": {
+  "sky_color": 4171926,
+  "fog_color": 8370336,
+  "water_color": 3050106,
+  "water_fog_color": 3017338
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "hammercraft:amber_ore"
+  ],
+  [],
+  [],
+  [
+   "hammercraft:silvana_trees_forest",
+   "hammercraft:ruin"
+  ],
+  []
+ ]
+}

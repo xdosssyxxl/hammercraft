@@ -1,0 +1,33 @@
+{
+ "has_precipitation": true,
+ "temperature": -0.5,
+ "downfall": 0.4,
+ "effects": {
+  "sky_color": 7245776,
+  "fog_color": 13163760,
+  "water_color": 3829696,
+  "water_fog_color": 3829568
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "hammercraft:cryo_ore"
+  ],
+  [],
+  [],
+  [
+   "hammercraft:helda_trees_sparse",
+   "hammercraft:helda_deco",
+   "hammercraft:ruin"
+  ],
+  []
+ ]
+}

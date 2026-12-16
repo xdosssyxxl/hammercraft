@@ -50,11 +50,25 @@ public class WarpBeaconBlock extends Block {
         ServerLevel dest = sp.server.getLevel(planet.key);
         if (dest == null) return;
 
-        int x = pos.getX(), z = pos.getZ();
-        dest.getChunk(x >> 4, z >> 4);
-        int y = dest.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-        if (y <= dest.getMinBuildHeight() + 1) {
-            y = 80;
+        // ищем сушу рядом: океан и реки для посадки не годятся
+        int x = pos.getX(), z = pos.getZ(), y = 0;
+        boolean found = false;
+        for (int r = 0; r <= 160 && !found; r += 8) {
+            int steps = r == 0 ? 1 : 8;
+            for (int a = 0; a < steps; a++) {
+                double ang = a * Math.PI / 4 + r * 0.7;
+                int tx = pos.getX() + (int) (Math.cos(ang) * r), tz = pos.getZ() + (int) (Math.sin(ang) * r);
+                dest.getChunk(tx >> 4, tz >> 4);
+                int ty = dest.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, tx, tz);
+                if (ty > dest.getSeaLevel() && ty > dest.getMinBuildHeight() + 2
+                        && dest.getFluidState(new BlockPos(tx, ty - 1, tz)).isEmpty()) {
+                    x = tx; z = tz; y = ty; found = true;
+                    break;
+                }
+            }
+        }
+        if (!found) {
+            y = Math.max(dest.getSeaLevel() + 2, 80);
             dest.setBlockAndUpdate(new BlockPos(x, y - 1, z), Blocks.OBSIDIAN.defaultBlockState());
         }
         // обратный маяк ставим рядом с точкой выхода, только в свободное место

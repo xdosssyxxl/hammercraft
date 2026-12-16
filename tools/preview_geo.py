@@ -21,8 +21,8 @@ def view(kind, name, G, S, side=False, P=8):
     return im
 if __name__ == '__main__':
     S = '/tmp/claude-0/-home-claude/184ab889-413f-528a-955f-68f77e5beac4/scratchpad/'
-    names = ['ork', 'frost_walker', 'rust_automaton', 'spore_hunter']
-    sheet = Image.new('RGBA', (4*352, 2*320+10), (36, 38, 44, 255))
+    names = ['ork', 'frost_walker', 'rust_automaton', 'spore_hunter', 'ash_born', 'bone_raider', 'tide_stalker']
+    sheet = Image.new('RGBA', (7*352, 2*320+10), (36, 38, 44, 255))
     for i, n in enumerate(names):
         sheet.alpha_composite(view('entity', n, 128, 4), (i*352, 0)); sheet.alpha_composite(view('entity', n, 128, 4, True), (i*352, 325))
     sheet.save(S+'mobs.png')

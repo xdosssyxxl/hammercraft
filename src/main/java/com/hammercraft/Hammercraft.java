@@ -14,6 +14,7 @@ public class Hammercraft {
         ModContent.ITEMS.register(bus);
         ModContent.ENTITIES.register(bus);
         ModContent.TABS.register(bus);
+        ModContent.FEATURES.register(bus);
         Network.register();
     }
 }

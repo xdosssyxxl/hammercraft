@@ -19,7 +19,7 @@ public class WarpScreen extends Screen {
 
     @Override
     protected void init() {
-        int y = height / 2 - 60;
+        int y = height / 2 - Planet.values().length * 12;
         for (Planet planet : Planet.values()) {
             Button button = Button.builder(planet.title(), b -> {
                 Network.CHANNEL.sendToServer(new Network.Jump(pos, planet.ordinal()));

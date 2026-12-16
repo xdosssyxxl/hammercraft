@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "P",
+  "S",
+  "B"
+ ],
+ "key": {
+  "P": {
+   "item": "hammercraft:tide_pearl"
+  },
+  "S": {
+   "item": "minecraft:sugar"
+  },
+  "B": {
+   "item": "minecraft:glass_bottle"
+  }
+ },
+ "result": {
+  "item": "hammercraft:stim",
+  "count": 2
+ }
+}

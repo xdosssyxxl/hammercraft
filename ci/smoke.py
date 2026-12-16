@@ -31,15 +31,24 @@ else:
 
 s = socket.create_connection(('127.0.0.1', 25575), timeout=300)
 rcon(s, 3, 'ci')
-for planet in ['kharr', 'helda', 'tarr', 'silvana']:
+PLANETS = ['kharr', 'helda', 'tarr', 'silvana', 'vorun', 'ossa', 'nerea']
+MOBS = ['ork', 'frost_walker', 'rust_automaton', 'spore_hunter', 'ash_born', 'bone_raider', 'tide_stalker']
+problems = []
+for planet in PLANETS:
     print(planet, rcon(s, 2, f'execute in hammercraft:{planet} run forceload add -96 -96 96 96'))
-    time.sleep(30)
-    for mob in ['ork', 'frost_walker', 'rust_automaton', 'spore_hunter']:
-        rcon(s, 2, f'execute in hammercraft:{planet} run summon hammercraft:{mob} 0 120 0')
+    time.sleep(20)
+    for mob in MOBS:
+        rcon(s, 2, f'execute in hammercraft:{planet} run summon hammercraft:{mob} 0 150 0')
     out = rcon(s, 2, f'execute in hammercraft:{planet} if block 0 -64 0 minecraft:bedrock')
     print(planet, 'bedrock check:', out)
     if 'passed' not in out.lower():
         fail(planet + ' was not generated')
+    for kind in ['plains', 'forest', 'mountains', 'river', 'ocean']:
+        res = rcon(s, 2, f'execute in hammercraft:{planet} run locate biome hammercraft:{planet}_{kind}')
+        print(planet, kind, '->', res)
+        if 'nearest' not in res.lower() and 'ближайш' not in res.lower():
+            problems.append(f'{planet}_{kind}: {res}')
+print('BIOME PROBLEMS:', problems)
 rcon(s, 2, 'stop')
 server.wait(timeout=300)
 text = open('server.log').read()
@@ -47,4 +56,6 @@ bad = [l for l in text.splitlines() if re.search(r'/(ERROR|FATAL)\]|Exception', 
 print('\n'.join(bad[:60]))
 if bad:
     sys.exit('errors in server log')
+if problems:
+    sys.exit('some biomes cannot be found: ' + '; '.join(problems))
 print('smoke test passed')

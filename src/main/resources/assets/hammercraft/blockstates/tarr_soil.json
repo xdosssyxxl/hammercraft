@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "": {
-      "model": "hammercraft:block/tarr_soil"
-    }
+ "variants": {
+  "": {
+   "model": "hammercraft:block/tarr_soil"
   }
+ }
 }

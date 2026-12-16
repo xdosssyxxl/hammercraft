@@ -1,0 +1,31 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.8,
+ "downfall": 0.0,
+ "effects": {
+  "sky_color": 11569746,
+  "fog_color": 10254928,
+  "water_color": 4877946,
+  "water_fog_color": 4877946
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "hammercraft:scrap_ore"
+  ],
+  [],
+  [],
+  [
+   "hammercraft:kharr_deco"
+  ],
+  []
+ ]
+}

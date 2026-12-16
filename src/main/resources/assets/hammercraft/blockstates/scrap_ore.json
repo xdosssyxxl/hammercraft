@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "": {
-      "model": "hammercraft:block/scrap_ore"
-    }
+ "variants": {
+  "": {
+   "model": "hammercraft:block/scrap_ore"
   }
+ }
 }

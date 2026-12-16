@@ -42,6 +42,11 @@ public class OrkEntity extends Zombie implements GeoEntity {
         if (hit && target instanceof LivingEntity living) {
             if (getType() == ModContent.FROST_WALKER.get())
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+            if (getType() == ModContent.ASH_BORN.get()) living.setSecondsOnFire(4);
+            if (getType() == ModContent.BONE_RAIDER.get())
+                living.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200));
+            if (getType() == ModContent.TIDE_STALKER.get())
+                living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80));
             if (getType() == ModContent.SPORE_HUNTER.get())
                 living.addEffect(new MobEffectInstance(MobEffects.POISON, 60));
         }

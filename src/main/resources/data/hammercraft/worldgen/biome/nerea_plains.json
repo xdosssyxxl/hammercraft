@@ -1,0 +1,33 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.8,
+ "downfall": 0.0,
+ "effects": {
+  "sky_color": 6272726,
+  "fog_color": 11066598,
+  "water_color": 3055304,
+  "water_fog_color": 3022408
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "hammercraft:pearl_ore"
+  ],
+  [],
+  [],
+  [
+   "hammercraft:nerea_trees_sparse",
+   "hammercraft:nerea_deco",
+   "hammercraft:ruin"
+  ],
+  []
+ ]
+}

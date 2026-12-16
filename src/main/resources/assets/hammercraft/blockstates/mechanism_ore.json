@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "": {
-      "model": "hammercraft:block/mechanism_ore"
-    }
+ "variants": {
+  "": {
+   "model": "hammercraft:block/mechanism_ore"
   }
+ }
 }

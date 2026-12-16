@@ -1,14 +1,26 @@
 {
-  "replace": false,
-  "values": [
-    "hammercraft:silvana_cap",
-    "hammercraft:kharr_ground",
-    "hammercraft:kharr_soil",
-    "hammercraft:helda_ground",
-    "hammercraft:helda_soil",
-    "hammercraft:tarr_ground",
-    "hammercraft:tarr_soil",
-    "hammercraft:silvana_ground",
-    "hammercraft:silvana_soil"
-  ]
+ "replace": false,
+ "values": [
+  "hammercraft:kharr_ground",
+  "hammercraft:kharr_soil",
+  "hammercraft:kharr_thorn",
+  "hammercraft:helda_ground",
+  "hammercraft:helda_soil",
+  "hammercraft:helda_frostleaf",
+  "hammercraft:tarr_ground",
+  "hammercraft:tarr_soil",
+  "hammercraft:tarr_rustweed",
+  "hammercraft:silvana_ground",
+  "hammercraft:silvana_soil",
+  "hammercraft:silvana_cap",
+  "hammercraft:vorun_ground",
+  "hammercraft:vorun_soil",
+  "hammercraft:vorun_cinder",
+  "hammercraft:ossa_ground",
+  "hammercraft:ossa_soil",
+  "hammercraft:ossa_shroud",
+  "hammercraft:nerea_ground",
+  "hammercraft:nerea_soil",
+  "hammercraft:nerea_frond"
+ ]
 }

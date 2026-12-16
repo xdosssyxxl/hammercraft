@@ -243,6 +243,65 @@ def spore():
         C('leg', 'foot', (.25, 0, -3.25), (3.5, 1.5, 5.5), 'fungus', BK, (90, 70, 70))]
     return HB(head=(0, 24, 0), arm=5.5, shoulder=24, leg=2, hip=12), cubes, humanoid_anim(swing=36, arm=30, bob=.35, sway=2, lean=-2, speed=1.3)
 
+
+def ash_born():
+    SK, SK2, RK, MG, HN, BR = (44, 38, 40), (30, 26, 28), (72, 66, 76), (255, 120, 30), (70, 60, 70), (96, 44, 30)
+    crack = lines((255, 130, 40), 4, 2, 2.6, 1.5)
+    cubes = [
+        C('body', 'chest', (-6.5, 13, -4), (13, 13, 8), 'skin', SK, SK2, decals=[('front', crack), ('front', core(MG, 4.5, 4.5, 4, 3))]),
+        C('body', 'pelvis', (-5, 9.5, -3.5), (10, 4.5, 7), 'metal', RK, BR),
+        C('body', 'spine', (-1, 17, 4), (2, 9, 2), 'bone', HN, SK2, rot=(18, 0, 0)),
+        C('body', 'spine2', (-4.5, 16, 4), (1.5, 6, 1.5), 'bone', HN, SK2, rot=(16, 0, 12), sym=True),
+        C('head', 'head', (-3.5, 25, -5.5), (7, 6.5, 7), 'skin', SK, SK2, decals=[('front', eyes((255, 190, 60), .75, 2.4, 1.75, .75)), ('front', mouth(4.9, (255, 120, 30)))]),
+        C('head', 'jaw', (-3.5, 23, -6.5), (7, 2.5, 4.5), 'skin', SK2, SK),
+        C('head', 'horn', (2.5, 30, -3), (1.5, 6, 1.5), 'bone', HN, SK2, rot=(0, 0, -25), sym=True),
+        C('arm', 'upper', (6.5, 10, -3), (5.5, 16, 6), 'skin', SK, SK2, decals=[('front', crack)]),
+        C('arm', 'pad', (6, 23.5, -4), (7, 3.5, 8), 'metal', RK, BR),
+        C('arm', 'fist', (6, 5.5, -3.5), (6.5, 5, 7), 'metal', RK, BR, decals=[('front', core(MG, 1.5, 1.5, 3.5, 1.5))]),
+        C('arm', 'claw', (6.75, 2, -3), (5, 3.5, 6), 'glow', MG, (255, 200, 80)),
+        C('leg', 'thigh', (1, 3.5, -3), (5.5, 9, 6), 'skin', SK, SK2, decals=[('front', crack)]),
+        C('leg', 'foot', (.5, 0, -4.5), (6.5, 3.5, 8), 'metal', RK, BR)]
+    return HB(head=(0, 25, -1), arm=9.5, shoulder=25), cubes, humanoid_anim(swing=26, arm=20, bob=.8, sway=4, lean=8, speed=.85)
+
+def bone_raider():
+    BN, BN2, CL, CL2, SK, DK, GL = (226, 216, 190), (170, 158, 128), (120, 100, 66), (70, 56, 38), (150, 110, 80), (40, 32, 28), (255, 200, 80)
+    cubes = [
+        C('body', 'torso', (-4.5, 13, -2.75), (9, 12, 5.5), 'cloth', CL, CL2),
+        C('body', 'rib', (-4, 15, -3.5), (8, 8, 1), 'bone', BN, BN2, decals=[('front', stripes(DK, 1.5))]),
+        C('body', 'pelvis', (-4.5, 9.5, -3), (9, 4, 6), 'cloth', CL2, CL),
+        C('body', 'skull', (-1.5, 12, -3.75), (3, 3, 1), 'bone', BN, BN2, decals=[('front', eyes(DK, .4, 1.1, .8, .8, False))]),
+        C('head', 'head', (-3.25, 24.5, -3.25), (6.5, 6.5, 6.5), 'skin', SK, (110, 78, 56), decals=[('front', eyes(GL, .75, 2.2, 1.5, .75))]),
+        C('head', 'mask', (-3.75, 24.5, -4.25), (7.5, 5, 1.5), 'bone', BN, BN2, decals=[('front', eyes(DK, 1, 1.5, 1.75, 1.5, False))]),
+        C('head', 'snout', (-1.5, 24, -6.5), (3, 3, 2.5), 'bone', BN, BN2, decals=[('front', nostrils(.5, DK))]),
+        C('head', 'ear', (2, 31, -1.5), (1.5, 5, 1.5), 'bone', BN, BN2, rot=(0, 0, -10), sym=True),
+        C('arm', 'arm', (4.5, 11, -1.75), (3.5, 14, 3.5), 'skin', SK, (110, 78, 56)),
+        C('arm', 'wrap', (4.25, 16, -2), (4, 6, 4), 'cloth', CL, CL2),
+        C('arm', 'hand', (4.5, 8, -2), (3.5, 3.5, 4), 'bone', BN, BN2),
+        C('arm', 'pad', (4, 23.5, -2.5), (4, 2.5, 5), 'bone', BN, BN2),
+        C('arm', 'spike', (6, 25.5, -.75), (1.5, 4, 1.5), 'bone', BN, BN2),
+        C('leg', 'thigh', (.5, 5, -2.25), (4, 7, 4.5), 'cloth', CL, CL2),
+        C('leg', 'shin', (.25, 1.5, -2), (4, 4.5, 4), 'bone', BN, BN2),
+        C('leg', 'foot', (.25, 0, -3), (4, 2, 6), 'cloth', CL2, CL)]
+    return HB(head=(0, 24, 0), arm=6, shoulder=25, leg=2.5, hip=12), cubes, humanoid_anim(swing=34, arm=28, bob=.5, sway=2.5, lean=-1, speed=1.2)
+
+def tide_stalker():
+    SK, SK2, BL, FN, GL, CL = (46, 140, 160), (30, 96, 120), (200, 235, 225), (230, 110, 150), (255, 240, 150), (40, 70, 66)
+    cubes = [
+        C('body', 'torso', (-5, 13, -3), (10, 12, 6), 'skin', SK, SK2),
+        C('body', 'belly', (-3.5, 13.5, -3.75), (7, 9, 1), 'skin', BL, (160, 205, 195), decals=[('front', stripes((120, 170, 160), 1.5))]),
+        C('body', 'dorsal', (-.5, 14, 3), (1, 11, 4), 'crystal', FN, (255, 190, 200), rot=(14, 0, 0)),
+        C('body', 'pelvis', (-4.5, 10, -3), (9, 3.5, 6), 'cloth', CL, (24, 44, 42)),
+        C('head', 'head', (-4.5, 24, -4), (9, 6, 7.5), 'skin', SK, SK2, decals=[('front', eyes(GL, .75, 1.6, 2.25, 1.5)), ('front', mouth(4.4, (20, 50, 60), True))]),
+        C('head', 'gill', (4.5, 25, -1), (1, 3, 3), 'crystal', FN, (255, 190, 200), sym=True),
+        C('head', 'frill', (-.5, 30, -2), (1, 3, 5), 'crystal', FN, (255, 190, 200)),
+        C('arm', 'arm', (5, 11, -2), (4, 14, 4), 'skin', SK, SK2),
+        C('arm', 'hand', (5, 7.5, -2.5), (4.5, 3.5, 5), 'skin', SK2, SK, decals=[('front', stripes((20, 60, 76), 1.0))]),
+        C('arm', 'fin', (9, 12, -.5), (1, 6, 3), 'crystal', FN, (255, 190, 200)),
+        C('leg', 'thigh', (.75, 4, -2.5), (4.5, 8, 5), 'skin', SK, SK2),
+        C('leg', 'wrap', (.5, 6, -2.75), (5, 2, 5.5), 'cloth', CL, (24, 44, 42)),
+        C('leg', 'foot', (.25, 0, -5.5), (5, 2, 8.5), 'skin', SK2, SK, decals=[('top', stripes((20, 60, 76), 1.5))])]
+    return HB(head=(0, 24, -1), arm=7.5, shoulder=25, leg=2.8, hip=11), cubes, humanoid_anim(swing=30, arm=22, bob=.6, sway=3.5, lean=3, speed=1.0)
+
 # ---------- weapons ----------
 def chainsword():
     GD, DK, ST, LT, RD = (214, 172, 62), (46, 44, 48), (176, 180, 186), (60, 44, 34), (255, 60, 40)
@@ -286,7 +345,7 @@ def bolter():
     return bones, cubes, anims
 
 if __name__ == '__main__':
-    for name, fn, dims in (('ork', ork, (128, 4)), ('frost_walker', frost, (128, 4)), ('rust_automaton', automaton, (128, 4)), ('spore_hunter', spore, (128, 4))):
+    for name, fn, dims in (('ork', ork, (128, 4)), ('frost_walker', frost, (128, 4)), ('rust_automaton', automaton, (128, 4)), ('spore_hunter', spore, (128, 4)), ('ash_born', ash_born, (128, 4)), ('bone_raider', bone_raider, (128, 4)), ('tide_stalker', tide_stalker, (128, 4))):
         bones, cubes, anim = fn(); ex, uvs, img = build(name, 'entity', dims[0], dims[1], bones, cubes)
         check_uv(f'{RES}geo/entity/{name}.geo.json', dims[0]); check_anim(bones, anim); save_anim('entity', name, anim)
     for name, fn in (('chainsword', chainsword), ('bolter', bolter)):

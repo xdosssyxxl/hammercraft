@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "": {
-      "model": "hammercraft:block/tarr_wreck"
-    }
+ "variants": {
+  "": {
+   "model": "hammercraft:block/tarr_wreck"
   }
+ }
 }

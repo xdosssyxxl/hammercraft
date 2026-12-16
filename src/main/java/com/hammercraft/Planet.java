@@ -13,7 +13,10 @@ public enum Planet {
     KHARR("kharr", own("kharr")),
     HELDA("helda", own("helda")),
     TARR("tarr", own("tarr")),
-    SILVANA("silvana", own("silvana"));
+    SILVANA("silvana", own("silvana")),
+    VORUN("vorun", own("vorun")),
+    OSSA("ossa", own("ossa")),
+    NEREA("nerea", own("nerea"));
 
     public final String id;
     public final ResourceKey<Level> key;
@@ -35,6 +38,17 @@ public enum Planet {
             case HELDA -> ModContent.FROST_WALKER.get();
             case TARR -> ModContent.RUST_AUTOMATON.get();
             case SILVANA -> ModContent.SPORE_HUNTER.get();
+            case VORUN -> ModContent.ASH_BORN.get();
+            case OSSA -> ModContent.BONE_RAIDER.get();
+            case NEREA -> ModContent.TIDE_STALKER.get();
+        };
+    }
+
+    /** Блок-акцент для построек (шипы, кристаллы, остовы). */
+    public String accent() {
+        return switch (this) {
+            case HELDA -> "helda_crystal"; case TARR -> "tarr_wreck"; case SILVANA -> "silvana_trunk";
+            case VORUN -> "vorun_spike"; case OSSA -> "ossa_spike"; case NEREA -> "nerea_coral"; default -> "kharr_spike";
         };
     }
 

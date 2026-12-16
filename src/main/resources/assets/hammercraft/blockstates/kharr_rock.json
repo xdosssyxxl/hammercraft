@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "": {
-      "model": "hammercraft:block/kharr_rock"
-    }
+ "variants": {
+  "": {
+   "model": "hammercraft:block/kharr_rock"
   }
+ }
 }

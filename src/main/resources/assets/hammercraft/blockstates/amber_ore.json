@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "": {
-      "model": "hammercraft:block/amber_ore"
-    }
+ "variants": {
+  "": {
+   "model": "hammercraft:block/amber_ore"
   }
+ }
 }

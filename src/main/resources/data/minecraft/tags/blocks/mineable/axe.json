@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "hammercraft:helda_frostwood",
+  "hammercraft:silvana_trunk",
+  "hammercraft:vorun_charwood",
+  "hammercraft:ossa_bonewood",
+  "hammercraft:nerea_mangrove"
+ ]
+}

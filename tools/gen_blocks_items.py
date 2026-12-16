@@ -224,25 +224,45 @@ def vial(liquid, gold=False):
     for y in range(16, 26): px[13, y] = col(mix(liquid, (255, 255, 255), .6))
     return im
 
+def i_ember():
+    im = item(); poly(im, [(16, 3), (25, 10), (26, 20), (16, 29), (6, 20), (7, 10)], (60, 34, 30), seed=30)
+    poly(im, [(16, 8), (21, 13), (21, 20), (16, 25), (11, 20), (11, 13)], (255, 120, 30), hi=40, lo=-10, seed=31)
+    px = im.load()
+    for x, y in ((14, 12), (17, 15), (15, 19)): px[x, y] = (255, 230, 140, 255)
+    return im
+def i_relic():
+    im = item(); poly(im, [(10, 4), (22, 4), (24, 12), (20, 17), (22, 28), (10, 28), (12, 17), (8, 12)], (226, 220, 196), seed=32)
+    px = im.load()
+    for x in range(12, 21): px[x, 11] = (60, 54, 44, 255)
+    for x, y in ((13, 9), (18, 9)): px[x, y] = (40, 34, 30, 255); px[x+1, y] = (40, 34, 30, 255)
+    for y in range(18, 27): px[16, y] = (150, 140, 116, 255)
+    return im
+def i_pearl():
+    im = item(); poly(im, gear(16, 16, 11, 10, 14), (236, 240, 244), hi=40, lo=-30, seed=33)
+    poly(im, [(16+7*math.cos(i*math.pi/8), 16+7*math.sin(i*math.pi/8)) for i in range(16)], (170, 236, 232), hi=30, lo=-10, seed=34)
+    px = im.load(); px[12, 11] = px[13, 11] = px[12, 12] = (255, 255, 255, 255)
+    return im
+
 def build_all():
-    P = {'kharr': [((120, 96, 52), (86, 110, 48)), ((100, 70, 45), (70, 50, 35)), ((112, 88, 72), (74, 56, 46)), ((128, 92, 66), (60, 42, 32)), (170, 175, 180)],
-         'helda': [((214, 232, 244), (160, 200, 235)), ((130, 150, 175), (180, 200, 220)), ((96, 128, 170), (150, 190, 230)), ((150, 185, 220), (70, 100, 145)), (190, 250, 255)],
-         'tarr': [((172, 92, 48), (200, 130, 70)), ((128, 66, 40), (90, 48, 34)), ((92, 58, 50), (150, 80, 45)), ((105, 95, 90), (50, 42, 40)), (90, 240, 220)],
-         'silvana': [((96, 62, 128), (60, 140, 110)), ((50, 38, 42), (90, 60, 90)), ((70, 84, 86), (96, 62, 128)), ((86, 100, 92), (40, 48, 46)), (245, 175, 40)]}
-    oreid = {'kharr': 'scrap_ore', 'helda': 'cryo_ore', 'tarr': 'mechanism_ore', 'silvana': 'amber_ore'}
+    sys.path.insert(0, os.path.dirname(__file__))
+    import planets
     out = {}
-    for i, (pid, (g, s, ro, br, gem)) in enumerate(P.items()):
-        out[f'block/{pid}_ground'] = ground(g[0], g[1], 10+i); out[f'block/{pid}_soil'] = soil(s[0], s[1], 20+i)
-        out[f'block/{pid}_rock'] = rock(ro[0], ro[1], 30+i); out[f'block/{pid}_brick'] = brick(br[0], br[1], 40+i)
-        out[f'block/{oreid[pid]}'] = ore(ro[0], ro[1], gem, 50+i)
-    out['block/kharr_spike'] = pillar((214, 205, 175), (150, 135, 105), 60, 'bone')
-    out['block/helda_crystal'] = crystal((120, 200, 245), (235, 250, 255), 61)
-    out['block/tarr_wreck'] = pillar((140, 82, 48), (72, 52, 46), 62, 'wreck')
-    out['block/silvana_trunk'] = pillar((196, 184, 200), (140, 120, 150), 63, 'trunk')
-    out['block/silvana_cap'] = cap((48, 150, 130), (240, 200, 70), 64)
+    for i, pl in enumerate(planets.PLANETS):
+        for j, (bid, ru, kind, ca, cb, light, hard, drop, fam) in enumerate(planets.block_rows(pl)):
+            seed = 100 + i*20 + j
+            if kind == 'top': im = ground(ca, cb, seed)
+            elif kind == 'soil': im = soil(ca, cb, seed)
+            elif kind == 'rock': im = rock(ca, cb, seed)
+            elif kind == 'brick': im = brick(ca, cb, seed)
+            elif kind == 'ore': im = ore(ca, cb, pl['ore'][2], seed)
+            elif kind == 'crystal': im = crystal(ca, cb, seed)
+            elif kind == 'cap': im = cap(ca, cb, seed)
+            else: im = pillar(ca, cb, seed, kind)
+            out['block/'+bid] = im
     out['block/warp_beacon'] = beacon()
     for k, fn in {'ceramite': i_ceramite, 'warp_cell': i_warp_cell, 'bolt': i_bolt, 'scrap': i_scrap, 'cryo_crystal': i_cryo,
-                  'old_mechanism': i_mech, 'spore_amber': i_amber, 'stim': i_stim}.items(): out['item/'+k] = fn()
+                  'old_mechanism': i_mech, 'spore_amber': i_amber, 'stim': i_stim, 'ember_core': i_ember, 'bone_relic': i_relic,
+                  'tide_pearl': i_pearl}.items(): out['item/'+k] = fn()
     out['item/gene_seed_1'] = vial((90, 200, 90)); out['item/gene_seed_2'] = vial((80, 160, 220)); out['item/gene_seed_3'] = vial((220, 90, 90))
     out['item/primarch_sample'] = vial((255, 210, 70), True)
     return out

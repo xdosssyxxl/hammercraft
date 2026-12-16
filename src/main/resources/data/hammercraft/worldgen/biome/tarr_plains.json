@@ -1,0 +1,33 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.8,
+ "downfall": 0.0,
+ "effects": {
+  "sky_color": 12607546,
+  "fog_color": 11033660,
+  "water_color": 6187594,
+  "water_fog_color": 6187594
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "hammercraft:mechanism_ore"
+  ],
+  [],
+  [],
+  [
+   "hammercraft:tarr_trees_sparse",
+   "hammercraft:tarr_deco",
+   "hammercraft:ruin"
+  ],
+  []
+ ]
+}

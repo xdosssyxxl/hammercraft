@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "": {
-      "model": "hammercraft:block/silvana_soil"
-    }
+ "variants": {
+  "": {
+   "model": "hammercraft:block/silvana_soil"
   }
+ }
 }

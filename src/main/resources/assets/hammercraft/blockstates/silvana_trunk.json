@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "": {
-      "model": "hammercraft:block/silvana_trunk"
-    }
+ "variants": {
+  "": {
+   "model": "hammercraft:block/silvana_trunk"
   }
+ }
 }

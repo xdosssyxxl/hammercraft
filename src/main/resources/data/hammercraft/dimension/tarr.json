@@ -1,11 +1,255 @@
 {
-  "type": "hammercraft:kharr",
-  "generator": {
-    "type": "minecraft:noise",
-    "settings": "hammercraft:tarr",
-    "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "hammercraft:tarr"
+ "type": "hammercraft:kharr",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "hammercraft:tarr",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "hammercraft:tarr_ocean",
+     "parameters": {
+      "temperature": [
+       -1,
+       1
+      ],
+      "humidity": [
+       -1,
+       1
+      ],
+      "continentalness": [
+       -1,
+       -0.19
+      ],
+      "erosion": [
+       -1,
+       1
+      ],
+      "weirdness": [
+       -1,
+       1
+      ],
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "hammercraft:tarr_shore",
+     "parameters": {
+      "temperature": [
+       -1,
+       1
+      ],
+      "humidity": [
+       -1,
+       1
+      ],
+      "continentalness": [
+       -0.19,
+       -0.11
+      ],
+      "erosion": [
+       -1,
+       1
+      ],
+      "weirdness": [
+       -1,
+       1
+      ],
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "hammercraft:tarr_river",
+     "parameters": {
+      "temperature": [
+       -1,
+       1
+      ],
+      "humidity": [
+       -1,
+       1
+      ],
+      "continentalness": [
+       -0.11,
+       1
+      ],
+      "erosion": [
+       -1,
+       1
+      ],
+      "weirdness": [
+       -0.05,
+       0.05
+      ],
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "hammercraft:tarr_mountains",
+     "parameters": {
+      "temperature": [
+       -1,
+       1
+      ],
+      "humidity": [
+       -1,
+       1
+      ],
+      "continentalness": [
+       -0.11,
+       1
+      ],
+      "erosion": [
+       -1,
+       -0.3
+      ],
+      "weirdness": [
+       -1,
+       -0.05
+      ],
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "hammercraft:tarr_forest",
+     "parameters": {
+      "temperature": [
+       -1,
+       1
+      ],
+      "humidity": [
+       0,
+       1
+      ],
+      "continentalness": [
+       -0.11,
+       1
+      ],
+      "erosion": [
+       -0.3,
+       1
+      ],
+      "weirdness": [
+       -1,
+       -0.05
+      ],
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "hammercraft:tarr_plains",
+     "parameters": {
+      "temperature": [
+       -1,
+       1
+      ],
+      "humidity": [
+       -1,
+       0
+      ],
+      "continentalness": [
+       -0.11,
+       1
+      ],
+      "erosion": [
+       -0.3,
+       1
+      ],
+      "weirdness": [
+       -1,
+       -0.05
+      ],
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "hammercraft:tarr_mountains",
+     "parameters": {
+      "temperature": [
+       -1,
+       1
+      ],
+      "humidity": [
+       -1,
+       1
+      ],
+      "continentalness": [
+       -0.11,
+       1
+      ],
+      "erosion": [
+       -1,
+       -0.3
+      ],
+      "weirdness": [
+       0.05,
+       1
+      ],
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "hammercraft:tarr_forest",
+     "parameters": {
+      "temperature": [
+       -1,
+       1
+      ],
+      "humidity": [
+       0,
+       1
+      ],
+      "continentalness": [
+       -0.11,
+       1
+      ],
+      "erosion": [
+       -0.3,
+       1
+      ],
+      "weirdness": [
+       0.05,
+       1
+      ],
+      "depth": 0.0,
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "hammercraft:tarr_plains",
+     "parameters": {
+      "temperature": [
+       -1,
+       1
+      ],
+      "humidity": [
+       -1,
+       0
+      ],
+      "continentalness": [
+       -0.11,
+       1
+      ],
+      "erosion": [
+       -0.3,
+       1
+      ],
+      "weirdness": [
+       0.05,
+       1
+      ],
+      "depth": 0.0,
+      "offset": 0.0
+     }
     }
+   ]
   }
+ }
 }

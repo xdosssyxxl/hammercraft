@@ -1,0 +1,32 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.8,
+ "downfall": 0.0,
+ "effects": {
+  "sky_color": 14202992,
+  "fog_color": 15126688,
+  "water_color": 3836570,
+  "water_fog_color": 3803674
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "hammercraft:relic_ore"
+  ],
+  [],
+  [],
+  [
+   "hammercraft:ossa_trees_forest",
+   "hammercraft:ruin"
+  ],
+  []
+ ]
+}

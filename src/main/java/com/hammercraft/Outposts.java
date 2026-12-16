@@ -110,9 +110,7 @@ public class Outposts extends SavedData {
         Builder(ServerLevel l, Planet planet, int cx, int cz) {
             this.l = l; this.planet = planet; this.cx = cx; this.cz = cz;
             brick = block(planet.id + "_brick"); rock = block(planet.id + "_rock");
-            accent = block(switch (planet) {
-                case HELDA -> "helda_crystal"; case TARR -> "tarr_wreck"; case SILVANA -> "silvana_trunk"; default -> "kharr_spike";
-            });
+            accent = block(planet.accent());
         }
 
         void set(int dx, int dy, int dz, Block b) { l.setBlock(new BlockPos(cx + dx, y + dy, cz + dz), b.defaultBlockState(), 2); }

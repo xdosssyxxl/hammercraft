@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "hammercraft:block/kharr_brick"
-  }
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "hammercraft:block/kharr_brick"
+ }
 }
