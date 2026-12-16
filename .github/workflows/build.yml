@@ -20,13 +20,6 @@ jobs:
           cd mdk
           sed -i -e 's/^mod_id=.*/mod_id=hammercraft/' -e 's/^mod_name=.*/mod_name=Hammercraft 40000/' \
                  -e 's/^mod_group_id=.*/mod_group_id=com.hammercraft/' -e 's/^mod_version=.*/mod_version=0.1.0/' gradle.properties
-      - name: Inspect GeckoLib API
-        continue-on-error: true
-        run: |
-          curl -fsSL -o gl.jar https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/software/bernie/geckolib/geckolib-forge-1.20.1/4.4.9/geckolib-forge-1.20.1-4.4.9.jar
-          unzip -l gl.jar | grep -i -E "RenderProvider|GeoItem|DefaultedItemGeoModel|GeoItemRenderer" | awk '{print $4}'
-          javap -cp gl.jar software.bernie.geckolib.animatable.GeoItem
-          javap -cp gl.jar software.bernie.geckolib.animatable.SingletonGeoAnimatable | head -20
       - name: Build
         run: cd mdk && chmod +x gradlew && ./gradlew build --no-daemon
       - name: Smoke test on a real server

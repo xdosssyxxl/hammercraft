@@ -5,8 +5,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
-import software.bernie.geckolib.animatable.client.RenderProvider;
-import software.bernie.geckolib.constant.DefaultAnimations;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.Animation;
@@ -17,7 +15,6 @@ import software.bernie.geckolib.model.DefaultedItemGeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -32,19 +29,6 @@ public class ChainswordItem extends SwordItem implements GeoItem {
     }
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private final Supplier<Object> renderProvider = GeoItem.makeRenderer(this);
-
-    @Override
-    public void createRenderer(Consumer<Object> consumer) {
-        consumer.accept(new RenderProvider() {
-            private GeoItemRenderer<ChainswordItem> renderer;
-            @Override
-            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                if (renderer == null) renderer = new GeoItemRenderer<>(new DefaultedItemGeoModel<ChainswordItem>(new ResourceLocation(Hammercraft.ID, "chainsword")));
-                return renderer;
-            }
-        });
-    }
 
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
@@ -57,9 +41,6 @@ public class ChainswordItem extends SwordItem implements GeoItem {
             }
         });
     }
-
-    @Override
-    public Supplier<Object> getRenderProvider() { return renderProvider; }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
